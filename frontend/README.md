@@ -116,7 +116,7 @@ frontend/
 
 ### Step 1: Clone the Repository
 ```bash
-git clone <repository-url>
+git clone https://github.com/Emmanuelprime/React-Movie-Website
 cd "React Movie Website/frontend"
 ```
 
@@ -126,14 +126,19 @@ npm install
 ```
 
 ### Step 3: Configure API Key
-The API key is already configured in `src/services/api.js`. If you want to use your own:
+**Important**: Never commit your API keys to version control!
 
 1. Get a free API key from [TMDB](https://www.themoviedb.org/settings/api)
-2. Open `src/services/api.js`
-3. Replace the API_KEY value:
-```javascript
-const API_KEY = "your-api-key-here";
+2. Create a `.env` file in the frontend directory:
+```bash
+cp .env.example .env
 ```
+3. Open `.env` and replace `your_api_key_here` with your actual API key:
+```env
+VITE_TMDB_API_KEY=your_actual_api_key_here
+```
+
+**Note**: The `.env` file is already in `.gitignore` to prevent accidental exposure of your API key.
 
 ### Step 4: Start Development Server
 ```bash
